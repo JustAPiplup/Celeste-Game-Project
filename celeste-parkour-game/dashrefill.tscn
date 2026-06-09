@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://ccnllt5rb6spm"]
+
+[ext_resource type="Texture2D" uid="uid://ch68ad3v8su3i" path="res://Images/idle00.png" id="1_uqdlq"]
+[ext_resource type="Script" uid="uid://d24con6ebelym" path="res://dashrefill.gd" id="2_b6naa"]
+[ext_resource type="Texture2D" uid="uid://b7s5ai20fk13q" path="res://Images/idle01.png" id="3_x1bhb"]
+[ext_resource type="Texture2D" uid="uid://csrmujdk6gi0o" path="res://Images/idle02.png" id="4_b5pei"]
+[ext_resource type="Texture2D" uid="uid://bayqk6rr27c47" path="res://Images/idle03.png" id="5_rwt02"]
+[ext_resource type="Texture2D" uid="uid://bpmxxrhhjrsbx" path="res://Images/idle04.png" id="6_u5m53"]
+[ext_resource type="Texture2D" uid="uid://dkcpq8se7wkl3" path="res://Images/outline.png" id="7_b6naa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erhku"]
+size = Vector2(8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3imcm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uqdlq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x1bhb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b5pei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rwt02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_u5m53")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_b6naa")
+}],
+"loop": true,
+"name": &"use",
+"speed": 5.0
+}]
+
+[node name="DashReplenish" type="Sprite2D" unique_id=522508971]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_uqdlq")
+script = ExtResource("2_b6naa")
+metadata/_edit_group_ = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1442089347]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=542314487]
+shape = SubResource("RectangleShape2D_erhku")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=519796661]
+sprite_frames = SubResource("SpriteFrames_3imcm")
+animation = &"use"
+
+[node name="ReplenishTimer" type="Timer" parent="." unique_id=1140357129]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="ReplenishTimer" to="." method="_on_replenish_timer_timeout"]
